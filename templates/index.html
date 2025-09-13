@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Aerial Image Segmentation</title>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
+    <style>
+        #map { height: 500px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .upload-section, .results-section { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Aerial Image Segmentation Tool</h1>
+        <div class="upload-section">
+            <h2>Upload GeoTIFF</h2>
+            <input type="file" id="fileInput" accept=".tif,.tiff">
+            <button type="button" onclick="uploadFile()">Upload</button>
+            <div id="uploadStatus"></div>
+        </div>
+        <div class="results-section">
+            <h2>Results</h2>
+            <button type="button" onclick="processImage()" id="processBtn" disabled>Process Image</button>
+            <div id="results"></div>
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentFile = null;
+        
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const statusDiv = document.getElementById('uploadStatus');
+            
+            if (!fileInput.files[0]) {
+                statusDiv.textContent = 'Please select a file';
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    statusDiv.textContent = 'Upload successful!';
+                    currentFile = data.filepath;
+                    document.getElementById('processBtn').disabled = false;
+                } else {
+                    statusDiv.textContent = 'Error: ' + data.error;
+                }
+            } catch (error) {
+                statusDiv.textContent = 'Upload failed: ' + error;
+            }
+        }
+        
+        async function processImage() {
+            if (!currentFile) return;
+            
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.textContent = 'Processing...';
+            
+            try {
+                const response = await fetch('/api/predict', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        filepath: currentFile,
+                        debug: true
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultsDiv.innerHTML = `
+                        <p>Processing completed!</p>
+                        <p><a href="/api/download/prediction.geojson" download>Download GeoJSON</a></p>
+                        <p><a href="/api/download/prediction.tif" download>Download Raster</a></p>
+                    `;
+                    
+                    // Load and display the map
+                    displayMap(data.vector_output);
+                } else {
+                    resultsDiv.textContent = 'Error: ' + data.error;
+                }
+            } catch (error) {
+                resultsDiv.textContent = 'Processing failed: ' + error;
+            }
+        }
+        
+        function displayMap(geojsonPath) {
+            // Initialize map
+            const map = L.map('map').setView([0, 0], 10);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Load GeoJSON
+            fetch(geojsonPath)
+                .then(response => response.json())
+                .then(data => {
+                    L.geoJSON(data, {
+                        style: function(feature) {
+                            return {
+                                color: getColor(feature.properties.class_id),
+                                weight: 2,
+                                opacity: 0.8,
+                                fillOpacity: 0.4
+                            };
+                        }
+                    }).addTo(map);
+                    
+                    // Fit map to bounds
+                    const bounds = L.geoJSON(data).getBounds();
+                    if (bounds.isValid()) {
+                        map.fitBounds(bounds);
+                    }
+                });
+        }
+        
+        function getColor(classId) {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff7700', '#7700ff', '#00ff77', '#ff0077'];
+            return colors[classId % colors.length];
+        }
+    </script>
+</body>
+</html>

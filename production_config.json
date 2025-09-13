@@ -1,0 +1,100 @@
+{
+  "class_mapping": {
+    "0": {
+      "sub_classes": [
+        "barren_land",
+        "soil",
+        "construction_site"
+      ],
+      "sub_ids": [
+        0,
+        1,
+        2
+      ]
+    },
+    "1": {
+      "sub_classes": [
+        "residential_building",
+        "commercial_building",
+        "industrial_building"
+      ],
+      "sub_ids": [
+        10,
+        11,
+        12
+      ]
+    },
+    "2": {
+      "sub_classes": [
+        "highway",
+        "main_road",
+        "side_street",
+        "alley"
+      ],
+      "sub_ids": [
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "3": {
+      "sub_classes": [
+        "lake",
+        "river",
+        "pond",
+        "reservoir"
+      ],
+      "sub_ids": [
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    "4": {
+      "sub_classes": [
+        "forest",
+        "park",
+        "agricultural_field",
+        "grassland"
+      ],
+      "sub_ids": [
+        40,
+        41,
+        42,
+        43
+      ]
+    }
+  },
+  "class_names": {
+    "0": "barren_land",
+    "1": "building",
+    "2": "road",
+    "10": "residential_building",
+    "11": "commercial_building",
+    "12": "industrial_building",
+    "20": "highway",
+    "21": "main_road",
+    "22": "side_street",
+    "23": "alley",
+    "3": "water",
+    "30": "lake",
+    "31": "river",
+    "32": "pond",
+    "33": "reservoir",
+    "4": "vegetation",
+    "40": "forest",
+    "41": "park",
+    "42": "agricultural_field",
+    "43": "grassland"
+  },
+  "model_architecture": "U-Net with ResNet34 encoder",
+  "input_size": [
+    512,
+    512
+  ],
+  "num_base_classes": 5,
+  "num_fine_classes": 20,
+  "output_directory": "/kaggle/working/segmentation_results"
+}

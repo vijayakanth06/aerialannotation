@@ -1,0 +1,21 @@
+{
+  "total_images_processed": 500,
+  "images_accepted": 1,
+  "images_corrected": 0,
+  "images_rejected": 4,
+  "acceptance_rate": 0.2,
+  "average_confidence": 0.3821030855178833,
+  "total_corrections": 5,
+  "processing_date": "2025-09-13T00:19:25.081035",
+  "class_distribution": {
+    "building": 24441919,
+    "residential_building": 43656960,
+    "side_street": 14932682,
+    "reservoir": 647860,
+    "agricultural_field": 22355631,
+    "barren_land": 7504245,
+    "main_road": 17422297,
+    "river": 4072,
+    "park": 106334
+  }
+}

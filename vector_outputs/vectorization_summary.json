@@ -1,0 +1,36 @@
+{
+  "total_images_processed": 13,
+  "successful_images": 8,
+  "failed_images": 5,
+  "total_polygons_generated": 22,
+  "average_polygons_per_image": 2.75,
+  "class_distribution": {
+    "building": 15,
+    "barren_land": 2,
+    "vegetation": 3,
+    "road": 2
+  },
+  "processing_date": "2025-09-13 07:28:34.687309",
+  "failed_files": [
+    {
+      "filename": "tile_107.tif",
+      "error": "[WinError 5] Access is denied: 'vector_outputs\\\\shapefiles\\\\tile_107'"
+    },
+    {
+      "filename": "tile_239.tif",
+      "error": "[WinError 5] Access is denied: 'vector_outputs\\\\shapefiles\\\\tile_239'"
+    },
+    {
+      "filename": "tile_247.tif",
+      "error": "[WinError 5] Access is denied: 'vector_outputs\\\\shapefiles\\\\tile_247'"
+    },
+    {
+      "filename": "tile_426.tif",
+      "error": "[WinError 5] Access is denied: 'vector_outputs\\\\shapefiles\\\\tile_426'"
+    },
+    {
+      "filename": "tile_724.tif",
+      "error": "[WinError 5] Access is denied: 'vector_outputs\\\\shapefiles\\\\tile_724'"
+    }
+  ]
+}
